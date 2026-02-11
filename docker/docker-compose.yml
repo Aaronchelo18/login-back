@@ -1,0 +1,20 @@
+version: '3.5'
+name: global-project
+
+networks:
+  global-network:
+    name: global-network
+    driver: bridge
+
+services:
+  app:
+    container_name: cd5-global-config-back
+    build:
+      context: ./
+      dockerfile: Dockerfile
+    volumes:
+      - ../:/var/www/httpdocs
+    networks:
+      - global-network
+    ports:
+      - "5018:80"
